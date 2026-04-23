@@ -1,14 +1,15 @@
 """
 Core logic for Stremio Random Episode Selector.
 Finds shows, fetches episode data, and picks random episodes.
+Uses the Cinemeta API for both search and episode metadata.
 """
 
 import random
 import requests
 import yaml
-from imdb import Cinemagoer
 
-_ia = Cinemagoer()
+CINEMETA_BASE = "https://v3-cinemeta.strem.io"
+REQUEST_TIMEOUT = 15
 
 # In-memory cache for IMDb ID lookups (persist across calls)
 _imdb_cache: dict[str, str] = {}
@@ -43,8 +44,8 @@ def parse_series_entry(entry) -> dict:
 
 def find_imdb_id(name: str, known_id: str | None = None) -> str:
     """
-    Resolve a show name to an IMDb ID. Uses optional known_id first,
-    then an in-memory cache, then falls back to an IMDb search.
+    Resolve a show name to an IMDb ID via the Cinemeta catalog search.
+    Uses optional known_id first, then an in-memory cache.
     """
     if known_id:
         return known_id
@@ -53,21 +54,24 @@ def find_imdb_id(name: str, known_id: str | None = None) -> str:
     if cache_key in _imdb_cache:
         return _imdb_cache[cache_key]
 
-    results = _ia.search_movie(name)
-    # Prefer TV series matches
+    url = f"{CINEMETA_BASE}/catalog/series/top/search={requests.utils.quote(name)}.json"
+    resp = requests.get(url, timeout=REQUEST_TIMEOUT)
+    resp.raise_for_status()
+    results = resp.json().get("metas", [])
+
+    if not results:
+        raise ValueError(f"Could not find '{name}' on Cinemeta")
+
+    # Prefer exact name match, otherwise take first result
     for r in results:
-        if r.get("kind") in ("tv series", "tv mini series"):
-            imdb_id = f"tt{r.movieID}"
+        if r.get("name", "").lower() == cache_key:
+            imdb_id = r["imdb_id"]
             _imdb_cache[cache_key] = imdb_id
             return imdb_id
 
-    # Fall back to first result if no TV series match
-    if results:
-        imdb_id = f"tt{results[0].movieID}"
-        _imdb_cache[cache_key] = imdb_id
-        return imdb_id
-
-    raise ValueError(f"Could not find '{name}' on IMDb")
+    imdb_id = results[0]["imdb_id"]
+    _imdb_cache[cache_key] = imdb_id
+    return imdb_id
 
 
 def get_episodes(imdb_id: str, seasons: list | None = None) -> list[dict]:
@@ -76,8 +80,8 @@ def get_episodes(imdb_id: str, seasons: list | None = None) -> list[dict]:
     Optionally filter to a season range [start, end] inclusive.
     Returns a list of episode dicts with season, number, and title.
     """
-    url = f"https://v3-cinemeta.strem.io/meta/series/{imdb_id}.json"
-    resp = requests.get(url, timeout=15)
+    url = f"{CINEMETA_BASE}/meta/series/{imdb_id}.json"
+    resp = requests.get(url, timeout=REQUEST_TIMEOUT)
     resp.raise_for_status()
     data = resp.json()
 

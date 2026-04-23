@@ -53,7 +53,6 @@ Shows can also be added and removed in the sidebar while the app is running (ses
 ## Tech
 
 - **[Streamlit](https://streamlit.io)** — UI framework
-- **[Cinemagoer](https://cinemagoer.github.io)** — IMDb metadata lookup
-- **[Cinemeta](https://v3-cinemeta.strem.io)** — Stremio episode data
+- **[Cinemagoer/Cinemeta](https://v3-cinemeta.strem.io)** — Show search and episode data
 - **Python 3.11+**
 
