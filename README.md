@@ -1,48 +1,59 @@
-Added a version of the python script that uses the Stremio web, and a version with a simple tkinter GUI. Need to tidy up and document :)
+# 🎲 Stremio Random Episode Selector
 
-# Stremio Random Episode Selector
+Can't decide what to watch? This app picks a random episode from your list of TV shows and opens it directly in [Stremio Web](https://web.stremio.com).
 
-This application is a plugin for Stremio that allows users to randomly select an episode from their favorite TV shows. It's perfect for those times when you can't decide what to watch!
+## How it works
 
-## Features
+1. You maintain a list of shows (or use the defaults)
+2. Hit **Roll** — the app picks a random show, then a random episode
+3. Click **Open in Stremio Web** to start watching
 
-- Randomly selects an episode from any TV show in your Stremio library
-- Simple and easy-to-use interface
-- Lightweight and fast
+The app looks up show metadata via IMDb and the Cinemeta API, so it always knows the correct seasons and episode names.
 
-## Installation
+## Run it locally
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/yourusername/stremio-random-episode-selector.git
-    ```
-2. Navigate to the project directory:
-    ```bash
-    cd stremio-random-episode-selector
-    ```
-3. Install the dependencies:
-    ```bash
-    npm install
-    ```
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Usage
+## Run in GitHub Codespaces
 
-1. Start the application:
-    ```bash
-    npm start
-    ```
-2. Open Stremio and go to the Add-ons section.
-3. Add the Random Episode Selector add-on.
-4. Navigate to any TV show in your library and click the "Random Episode" button.
+Click **Code → Codespaces → New codespace** on the repo page. The devcontainer will install everything and launch the app automatically.
 
-## Contributing
+## Customise your show list
 
-Contributions are welcome! Please fork the repository and submit a pull request.
+Edit `list.yaml` to set your default shows:
 
-## License
+```yaml
+series:
+  - Breaking Bad
+  - The Office
+  - Peep Show
+```
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+You can also restrict to specific seasons:
 
-## Contact
+```yaml
+series:
+  - The Simpsons:
+      seasons: [1, 10]
+```
 
-For any questions or suggestions, please open an issue or contact the repository owner.
+Or provide a known IMDb ID to skip the search:
+
+```yaml
+series:
+  - Fawlty Towers:
+      imdb_id: tt0072500
+```
+
+Shows can also be added and removed in the sidebar while the app is running (session only — won't change the file).
+
+## Tech
+
+- **[Streamlit](https://streamlit.io)** — UI framework
+- **[Cinemagoer](https://cinemagoer.github.io)** — IMDb metadata lookup
+- **[Cinemeta](https://v3-cinemeta.strem.io)** — Stremio episode data
+- **Python 3.11+**
+
