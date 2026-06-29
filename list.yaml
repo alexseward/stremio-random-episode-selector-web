@@ -1,19 +1,37 @@
 series:
-  - South Park
-  - Family Guy
-  - The Simpsons
-  - Futurama
-  - Rick and Morty
-  - Archer
-  - It's Always Sunny in Philadelphia
-  - Peep Show
-  - That Mitchell and Webb Look
-  - The IT Crowd
-  - The Inbetweeners
-  - Green Wing
-  - I'm Alan Partridge
-  - Fawlty Towers
-  - Mr. Bean
-  - Louie
-  - Curb Your Enthusiasm
-  - The Thick of It
+  - South Park:
+      imdb_id: tt0121955
+  - Family Guy:
+      imdb_id: tt0182576
+  - The Simpsons:
+      imdb_id: tt0096697
+  - Futurama:
+      imdb_id: tt0149460
+  - Rick and Morty:
+      imdb_id: tt2861424
+  - Archer:
+      imdb_id: tt1486217
+  - It's Always Sunny in Philadelphia:
+      imdb_id: tt0472954
+  - Peep Show:
+      imdb_id: tt0387764
+  - That Mitchell and Webb Look:
+      imdb_id: tt0499410
+  - The IT Crowd:
+      imdb_id: tt0487831
+  - The Inbetweeners:
+      imdb_id: tt1220617
+  - Green Wing:
+      imdb_id: tt0423661
+  - I'm Alan Partridge:
+      imdb_id: tt0129690
+  - Fawlty Towers:
+      imdb_id: tt0072500
+  - Mr. Bean:
+      imdb_id: tt0096657
+  - Louie:
+      imdb_id: tt1492966
+  - Curb Your Enthusiasm:
+      imdb_id: tt0264235
+  - The Thick of It:
+      imdb_id: tt0459159

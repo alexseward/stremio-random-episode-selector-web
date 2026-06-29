@@ -8,7 +8,7 @@ Can't decide what to watch? This app picks a random episode from your list of TV
 2. Hit **Roll** — the app picks a random show, then a random episode
 3. Click **Open in Stremio Web** to start watching
 
-The app looks up show metadata via IMDb and the Cinemeta API, so it always knows the correct seasons and episode names.
+The app uses the Cinemeta API to find shows and load season, episode, and title information.
 
 ## Run it locally
 
@@ -48,11 +48,34 @@ series:
       imdb_id: tt0072500
 ```
 
+You can combine a season range with individual episodes outside that range:
+
+```yaml
+series:
+  - The Simpsons:
+      imdb_id: tt0096697
+      seasons: [2, 5]
+      extra:
+        - season: 7
+          episode: 3
+```
+
+The default list includes verified IMDb IDs, so normal rolls require only one metadata request. New plain-text show names are matched through Cinemeta automatically.
+
 Shows can also be added and removed in the sidebar while the app is running (session only — won't change the file).
 
 ## Tech
 
 - **[Streamlit](https://streamlit.io)** — UI framework
-- **[Cinemagoer/Cinemeta](https://v3-cinemeta.strem.io)** — Show search and episode data
+- **[Cinemeta](https://v3-cinemeta.strem.io)** — Show search and episode data
 - **Python 3.11+**
 
+## Tests
+
+```bash
+python -m unittest discover -v
+```
+
+## License
+
+MIT. See `LICENSE`.

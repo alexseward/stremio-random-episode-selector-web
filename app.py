@@ -1,6 +1,5 @@
 import streamlit as st
-import yaml
-from stremio_random import pick_random_episode, load_series_list
+from stremio_random import EpisodeSelectorError, load_series_list, pick_random_episode
 
 st.set_page_config(
     page_title="Stremio Random Episode",
@@ -22,8 +21,8 @@ def roll():
     st.session_state.error = None
     try:
         st.session_state.result = pick_random_episode(st.session_state.series_list)
-    except Exception as e:
-        st.session_state.error = str(e)
+    except EpisodeSelectorError as exc:
+        st.session_state.error = str(exc)
         st.session_state.result = None
 
 
